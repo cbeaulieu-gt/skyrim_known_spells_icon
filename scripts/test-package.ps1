@@ -35,6 +35,14 @@ try {
         throw "ZIP entries differ from the expected FOMOD layout."
     }
 
+    # ZIP timestamps store calendar fields without a time-zone offset.
+    $expectedTimestamp = [DateTime]::new(1980, 1, 1, 0, 0, 0)
+    foreach ($entry in $zip.Entries) {
+        if ($entry.LastWriteTime.DateTime -ne $expectedTimestamp) {
+            throw "ZIP entry '$($entry.FullName)' does not use the fixed archive timestamp."
+        }
+    }
+
     $reader = [System.IO.StreamReader]::new($zip.GetEntry("fomod/ModuleConfig.xml").Open())
     try { [xml]$moduleConfig = $reader.ReadToEnd() }
     finally { $reader.Dispose() }

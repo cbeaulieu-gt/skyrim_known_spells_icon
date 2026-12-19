@@ -116,17 +116,23 @@ if (Test-Path -LiteralPath $temporaryZip) {
 }
 $zip = [System.IO.Compression.ZipFile]::Open($temporaryZip, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
+    # Use the earliest ZIP timestamp so archive metadata is independent of build and packaging times.
+    $entryTimestamp = [DateTimeOffset]::new(1980, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
     foreach ($entryName in $entries.Keys) {
-        if ($entryName -eq "fomod/info.xml") {
-            $entry = $zip.CreateEntry($entryName, [System.IO.Compression.CompressionLevel]::Optimal)
-            $stream = $entry.Open()
-            try { $info.Save($stream) }
-            finally { $stream.Dispose() }
-            continue
+        $entry = $zip.CreateEntry($entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+        $entry.LastWriteTime = $entryTimestamp
+        $stream = $entry.Open()
+        try {
+            if ($entryName -eq "fomod/info.xml") {
+                $info.Save($stream)
+            }
+            else {
+                $source = [System.IO.File]::OpenRead($entries[$entryName])
+                try { $source.CopyTo($stream) }
+                finally { $source.Dispose() }
+            }
         }
-        $file = $entries[$entryName]
-        [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
-            $zip, $file, $entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+        finally { $stream.Dispose() }
     }
 }
 finally {
