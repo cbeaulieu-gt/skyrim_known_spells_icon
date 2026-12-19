@@ -1,0 +1,7 @@
+<fomod>
+  <Name>Known Spell Tome Icon for DIII</Name>
+  <Author>cbeaulieu-gt</Author>
+  <Version>0.2.0</Version>
+  <Website>https://github.com/cbeaulieu-gt/skyrim_known_spells_icon</Website>
+  <Description>Registers a teachesKnownSpell condition with Dynamic Inventory Icon Injector (DIII) and shows an icon on spell tomes for spells you already know. Requires DIII, installed separately.</Description>
+</fomod>

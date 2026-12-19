@@ -1,7 +1,9 @@
 param(
     [ValidateSet(
         "build-debug",
-        "build-release"
+        "build-release",
+        "build-debug-anpimi",
+        "build-release-anpimi"
     )]
     [string]$Preset = "build-release"
 )

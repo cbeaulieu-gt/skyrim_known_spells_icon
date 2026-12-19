@@ -127,8 +127,13 @@ SKSEPluginLoad(const SKSE::LoadInterface *skse)
     InitializeLog();
     logger::info("inventory_injector_known_spells_skse init start");
 
+#if defined(DIII_VARIANT_ANPIMI)
+    // CommonLibSSE-NG 16.x: keep the logger configured by InitializeLog.
+    SKSE::Init(skse, {.log = false});
+#else
     SKSE::Init(skse);
-    logger::info("SKSE initialized");
+#endif
+    logger::info("SKSE initialized (DIII variant: {})", DIII_VARIANT_NAME);
 
 #if defined(HAS_DIII_API) && HAS_DIII_API
     DIII::ListenForRegistration(OnDIIIRegistration);

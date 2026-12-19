@@ -4,49 +4,80 @@ This project is an SKSE plugin for Skyrim that marks spell tomes as known or unk
 
 ## Requirements
 
-- Skyrim Special Edition 1.5.x or Anniversary Edition 1.6.x
+- Skyrim Special Edition 1.5.97, Anniversary Edition 1.6.x, or Skyrim 1.7.104+
 - SKSE matching your game version
-- Address Library for SKSE Plugins
+- Address Library for SKSE Plugins (the version matching your runtime; 1.7.104 uses the new format)
+- Dynamic Inventory Icon Injector (DIII), installed separately (not bundled):
+  - Original (JerryYOJ) for SE 1.5.97 / AE 1.6.x: https://github.com/JerryYOJ/Dynamic-Inventory-Icon-Injector-SKSE
+  - Anpimi fork for 1.7.104+: https://github.com/Anpimi/Dynamic-Inventory-Icon-Injector-SKSE
 - Visual Studio 2022 with Desktop development with C++
-- CMake 3.23+
-- Git
+- CMake 3.25+ and Ninja
+- Git and Git LFS (run `git lfs pull` to fetch the binary icon asset)
 - vcpkg (set VCPKG_ROOT)
 
-## Runtime Compatibility
+## Variants
 
-- Plugin metadata uses SKSE Address Library version independence.
-- One release artifact supports both SE 1.5.x and AE 1.6.x, as long as users install:
-	- matching SKSE build for their game runtime
-	- Address Library package compatible with their runtime
-- Do not distribute Debug builds. Debug artifacts depend on debug runtime DLLs that are not present on player systems.
+Two builds of the plugin are produced, differing only in dependency set (same DLL name, same source):
+
+| Variant | Presets | Targets | CommonLibSSE-NG |
+| ------- | ------- | ------- | --------------- |
+| Original | `vs2022-release` / `build-release` (and `-debug`) | SE 1.5.97, AE 1.6.x with original DIII | colorglass registry (root `vcpkg.json`) |
+| Anpimi | `vs2022-release-anpimi` / `build-release-anpimi` (and `-debug-anpimi`) | 1.7.104+ with the Anpimi DIII fork | 16.13.0 via overlay port (`vcpkg/anpimi/`) |
+
+Both are built against `x64-windows-static-md`, so vcpkg libraries are statically linked and the MSVC release runtime is linked dynamically. The plugin and DIII exchange `Json::Value`, so the Anpimi variant pins the same vcpkg baseline as the fork for a matching jsoncpp.
 
 ## How to Build
 
-1. Ensure `VCPKG_ROOT` is set. Dependencies are resolved automatically when you run the configure step (CMake + vcpkg manifest mode).
+1. Ensure `VCPKG_ROOT` is set. Dependencies are resolved automatically when you run the configure step (CMake + vcpkg manifest mode). The first configure compiles CommonLibSSE-NG and is slow. The presets keep vcpkg's temporary build directories under `.tmp/` to shorten Windows compiler paths.
 
-Optional preinstall command:
-
-```powershell
-vcpkg install --triplet x64-windows-static-md --x-manifest-root=.
-```
-
-2. Configure and build a Release artifact (recommended for distribution):
+2. Configure and build one variant:
 
 ```powershell
 ./scripts/configure.ps1 -Preset vs2022-release
 ./scripts/build.ps1 -Preset build-release
+
+./scripts/configure.ps1 -Preset vs2022-release-anpimi
+./scripts/build.ps1 -Preset build-release-anpimi
 ```
 
-3. Optional Debug build for local testing only:
+3. Debug presets (`vs2022-debug`/`build-debug`, `vs2022-debug-anpimi`/`build-debug-anpimi`) are for local testing only.
+
+## Packaging
+
+One command builds both release variants, verifies their imports, and creates the FOMOD zip:
 
 ```powershell
-./scripts/configure.ps1 -Preset vs2022-debug
-./scripts/build.ps1 -Preset build-debug
+./scripts/package.ps1
 ```
 
-Unified presets are version-independent for SE/AE runtime support, so there are no separate AE/SE build commands.
+Output:
+
+- `dist/original/SKSE/Plugins/inventory_injector_known_spells_skse.dll`
+- `dist/anpimi/SKSE/Plugins/inventory_injector_known_spells_skse.dll`
+- `dist/inventory_injector_known_spells_skse-<version>.zip` (FOMOD)
+
+Options: `-SkipBuild` packages existing builds; `-CopyZip` also copies the zip to `DEPLOY_ZIP_TARGET_DIRS` from `.env`.
+
+Packaging disables automatic deployment to a live Skyrim directory while building both variants. Verify the generated archive and staged DLLs with:
+
+```powershell
+./scripts/test-package.ps1 -ZipPath dist/inventory_injector_known_spells_skse-0.2.0.zip
+```
+
+## Installing (FOMOD)
+
+Install the zip with Mod Organizer 2 or Vortex. The installer asks which DIII you use (Original for SE 1.5.97 / AE 1.6.x, Anpimi fork for 1.7.104+) and installs the matching DLL plus the shared DIII config and icon. DIII itself must be installed separately.
+
+## Runtime Compatibility
+
+- Plugin metadata uses SKSE Address Library version independence.
+- Do not distribute Debug builds. Debug artifacts depend on debug runtime DLLs that are not present on player systems.
 
 ## Deployment Notes
 
-- The deployment script defaults to a release preset and rejects debug artifacts unless `-AllowDebug` is explicitly provided.
-- The deployment script validates imported DLLs and blocks packages that depend on debug runtimes or dynamic fmt/spdlog/jsoncpp DLLs.
+- `scripts/deploy.ps1` defaults to a release preset and rejects debug artifacts unless `-AllowDebug` is explicitly provided.
+- Deploy and package both validate imported DLLs and block builds that depend on debug runtimes or dynamic fmt/spdlog/jsoncpp DLLs.
+
+## License
+
+GPL-3.0 (see `LICENSE`). The Anpimi variant statically links CommonLibSSE-NG, which is GPL-3.0-or-later.

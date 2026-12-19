@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.23)
 
-project(inventory_injector_known_spells_skse VERSION 0.1.0 LANGUAGES CXX)
+project(inventory_injector_known_spells_skse VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -35,6 +35,18 @@ target_link_libraries(${PROJECT_NAME}
     JsonCpp::JsonCpp
 )
 
+# DIII_VARIANT: "original" (JerryYOJ DIII, legacy CommonLibSSE-NG) or "anpimi"
+# (Anpimi fork, CommonLibSSE-NG 16.13 for Skyrim 1.7.104+). Set by the presets.
+set(DIII_VARIANT "original" CACHE STRING "DIII variant to build against (original|anpimi)")
+set_property(CACHE DIII_VARIANT PROPERTY STRINGS original anpimi)
+message(STATUS "DIII variant: ${DIII_VARIANT}")
+if(DIII_VARIANT STREQUAL "anpimi")
+    target_compile_definitions(${PROJECT_NAME} PRIVATE DIII_VARIANT_ANPIMI=1)
+elseif(NOT DIII_VARIANT STREQUAL "original")
+    message(FATAL_ERROR "Unknown DIII variant: ${DIII_VARIANT}")
+endif()
+target_compile_definitions(${PROJECT_NAME} PRIVATE DIII_VARIANT_NAME="${DIII_VARIANT}")
+
 if(EXISTS "${CMAKE_SOURCE_DIR}/external/diii/DIII_API.h")
     target_compile_definitions(${PROJECT_NAME} PRIVATE HAS_DIII_API=1)
 else()
@@ -47,7 +59,8 @@ elseif(DEFINED ENV{SKYRIM_FOLDER} AND IS_DIRECTORY "$ENV{SKYRIM_FOLDER}/Data")
     set(DEPLOY_ROOT "$ENV{SKYRIM_FOLDER}/Data")
 endif()
 
-if(DEFINED DEPLOY_ROOT)
+option(DIII_AUTO_DEPLOY "Copy the built plugin to the configured Skyrim folder" ON)
+if(DIII_AUTO_DEPLOY AND DEFINED DEPLOY_ROOT)
     set(DLL_FOLDER "${DEPLOY_ROOT}/SKSE/Plugins")
     message(STATUS "Deploy folder: ${DLL_FOLDER}")
 
