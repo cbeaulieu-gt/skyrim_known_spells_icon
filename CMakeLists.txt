@@ -2,6 +2,18 @@ cmake_minimum_required(VERSION 3.23)
 
 project(inventory_injector_known_spells_skse VERSION 0.2.0 LANGUAGES CXX)
 
+set(DIII_RELEASE_VERSION "" CACHE STRING "Override the plugin version for a tagged release")
+set(DIII_PLUGIN_VERSION "${PROJECT_VERSION}")
+if(NOT DIII_RELEASE_VERSION STREQUAL "")
+    if(NOT DIII_RELEASE_VERSION MATCHES "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$")
+        message(FATAL_ERROR "DIII_RELEASE_VERSION must be a three-component version")
+    endif()
+    if(CMAKE_MATCH_1 GREATER 255 OR CMAKE_MATCH_2 GREATER 255 OR CMAKE_MATCH_3 GREATER 4095)
+        message(FATAL_ERROR "DIII_RELEASE_VERSION exceeds the SKSE plugin version limits")
+    endif()
+    set(DIII_PLUGIN_VERSION "${DIII_RELEASE_VERSION}")
+endif()
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -18,7 +30,9 @@ set(PLUGIN_SOURCES
     src/main.cpp
 )
 
-add_commonlibsse_plugin(${PROJECT_NAME} SOURCES ${PLUGIN_SOURCES})
+# The legacy CommonLibSSE generator can emit an empty version component for
+# its shorthand minimum version when a custom plugin version is supplied.
+add_commonlibsse_plugin(${PROJECT_NAME} VERSION "${DIII_PLUGIN_VERSION}.0" MINIMUM_SKSE_VERSION "0.0.0.0" SOURCES ${PLUGIN_SOURCES})
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
 target_precompile_headers(${PROJECT_NAME} PRIVATE PCH.h)
 

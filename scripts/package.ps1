@@ -14,11 +14,15 @@
 
 .PARAMETER CopyZip
     Also copy the zip to every directory in DEPLOY_ZIP_TARGET_DIRS from .env, if set.
+
+.PARAMETER ReleaseTag
+    Use a Git release tag (X.Y.Z or vX.Y.Z) for both DLLs and the FOMOD package.
 #>
 [CmdletBinding()]
 param(
     [switch]$SkipBuild,
-    [switch]$CopyZip
+    [switch]$CopyZip,
+    [string]$ReleaseTag
 )
 
 $ErrorActionPreference = "Stop"
@@ -43,11 +47,12 @@ if (-not $versionMatch.Success) {
     throw "Could not read project name/version from CMakeLists.txt"
 }
 $projectName = $versionMatch.Groups[1].Value
-$version = $versionMatch.Groups[2].Value
+$defaultVersion = $versionMatch.Groups[2].Value
+$version = if ($ReleaseTag) { ConvertFrom-ReleaseTag -Tag $ReleaseTag } else { $defaultVersion }
 
 foreach ($v in $variants) {
     if (-not $SkipBuild) {
-        & (Join-Path $PSScriptRoot "configure.ps1") -Preset $v.Configure -NoDeploy
+        & (Join-Path $PSScriptRoot "configure.ps1") -Preset $v.Configure -NoDeploy -ReleaseVersion $version
         & (Join-Path $PSScriptRoot "build.ps1") -Preset $v.Build
     }
 
@@ -57,6 +62,10 @@ foreach ($v in $variants) {
     }
 
     Assert-NoForbiddenDependencies -DllPath $sourceDll
+    $dllVersion = Get-SksePluginVersion -DllPath $sourceDll
+    if ($dllVersion -ne $version) {
+        throw "DLL version $dllVersion does not match package version $version for $($v.Dist). Rebuild both variants."
+    }
 
     $v.SourceDll = $sourceDll
 }
@@ -97,9 +106,10 @@ foreach ($file in $entries.Values) {
 }
 [xml]$info = Get-Content -Raw -LiteralPath $entries["fomod/info.xml"]
 [xml]$moduleConfig = Get-Content -Raw -LiteralPath $entries["fomod/ModuleConfig.xml"]
-if ($info.fomod.Version -ne $version -or -not $moduleConfig.config.moduleName) {
+if ($info.fomod.Version -ne $defaultVersion -or -not $moduleConfig.config.moduleName) {
     throw "FOMOD metadata is invalid or its version differs from CMakeLists.txt."
 }
+$info.fomod.Version = $version
 
 if (Test-Path -LiteralPath $temporaryZip) {
     Remove-Item -LiteralPath $temporaryZip -Force
@@ -107,6 +117,13 @@ if (Test-Path -LiteralPath $temporaryZip) {
 $zip = [System.IO.Compression.ZipFile]::Open($temporaryZip, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach ($entryName in $entries.Keys) {
+        if ($entryName -eq "fomod/info.xml") {
+            $entry = $zip.CreateEntry($entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+            $stream = $entry.Open()
+            try { $info.Save($stream) }
+            finally { $stream.Dispose() }
+            continue
+        }
         $file = $entries[$entryName]
         [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
             $zip, $file, $entryName, [System.IO.Compression.CompressionLevel]::Optimal)

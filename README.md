@@ -58,11 +58,30 @@ Output:
 
 Options: `-SkipBuild` packages existing builds; `-CopyZip` also copies the zip to `DEPLOY_ZIP_TARGET_DIRS` from `.env`.
 
+Pass `-ReleaseTag 1.2.1` (or `v1.2.1`) to build a local installer with that version. The tag version is embedded in both DLLs and the generated FOMOD metadata and ZIP filename. A `-SkipBuild` package requires both existing DLLs to contain the requested version.
+
 Packaging disables automatic deployment to a live Skyrim directory while building both variants. Verify the generated archive and staged DLLs with:
 
 ```powershell
 ./scripts/test-package.ps1 -ZipPath dist/inventory_injector_known_spells_skse-0.2.0.zip
 ```
+
+## Release packaging (GitHub Actions)
+
+Once the release workflow is on `main`, create and push a new three-component tag from the commit to release:
+
+```bash
+git switch main
+git pull --ff-only origin main
+git tag 1.2.1
+git push origin 1.2.1
+```
+
+The **Package release** workflow builds both DLLs from the exact tagged commit on Windows, runs the installer verification, and uploads `inventory_injector_known_spells_skse-1.2.1.zip` as a workflow artifact. It also attaches the ZIP to the matching GitHub release (creating a draft when no release exists). Existing release assets are protected against overwrites.
+
+To retry a release, use **Actions → Package release → Run workflow** and supply an existing tag that contains the release tooling. If an identical installer is already attached, the release step reuses it. A conflicting asset causes the job to fail with an explanation; review the existing release before replacing any asset.
+
+Download the ZIP from the GitHub release, install it in MO2 or Vortex to test it, and publish the draft release and upload that same ZIP to Nexus manually. Use the release tag as the Nexus file version.
 
 ## Installing (FOMOD)
 

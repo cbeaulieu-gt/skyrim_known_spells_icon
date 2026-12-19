@@ -5,11 +5,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [string]$ZipPath
+    [string]$ZipPath,
+    [string]$ExpectedVersion
 )
 
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot "common.ps1")
 
 $ZipPath = (Resolve-Path -LiteralPath $ZipPath).Path
 $distDir = Split-Path -Parent $ZipPath
@@ -44,6 +46,9 @@ try {
     if (-not $ZipPath.EndsWith("-$($info.fomod.Version).zip")) {
         throw "FOMOD version does not match the archive name."
     }
+    if ($ExpectedVersion -and $info.fomod.Version -ne $ExpectedVersion) {
+        throw "FOMOD version does not match the expected release version $ExpectedVersion."
+    }
 
     $common = $moduleConfig.config.requiredInstallFiles.folder
     $group = $moduleConfig.config.installSteps.installStep.optionalFileGroups.group
@@ -70,6 +75,9 @@ try {
         $stagedDll = Join-Path $distDir "$($variants[$folder.source])/SKSE/Plugins/$dllName"
         if ($hash -ne (Get-FileHash -LiteralPath $stagedDll).Hash) {
             throw "Packaged DLL does not match the staged DLL: $($folder.source)"
+        }
+        if ((Get-SksePluginVersion -DllPath $stagedDll) -ne $info.fomod.Version) {
+            throw "Packaged DLL version does not match the FOMOD version: $($folder.source)"
         }
         $hashes[$folder.source] = $hash
     }
