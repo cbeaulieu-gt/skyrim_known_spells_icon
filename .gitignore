@@ -13,3 +13,5 @@ out/
 .env
 vcpkg_installed/
 .github/agents
+dist/
+.tmp/

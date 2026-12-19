@@ -2,7 +2,7 @@
   "version": 6,
   "cmakeMinimumRequired": {
     "major": 3,
-    "minor": 23,
+    "minor": 25,
     "patch": 0
   },
   "configurePresets": [
@@ -13,7 +13,10 @@
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
-        "VCPKG_TARGET_TRIPLET": "x64-windows-static-md"
+        "VCPKG_MANIFEST_DIR": "${sourceDir}",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static-md",
+        "DIII_VARIANT": "original",
+        "VCPKG_INSTALL_OPTIONS": "--x-buildtrees-root=${sourceDir}/.tmp/${presetName}/b;--x-packages-root=${sourceDir}/.tmp/${presetName}/p"
       }
     },
     {
@@ -23,6 +26,23 @@
     {
       "name": "vs2022-release",
       "inherits": "base-windows"
+    },
+    {
+      "name": "base-anpimi",
+      "hidden": true,
+      "inherits": "base-windows",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_DIR": "${sourceDir}/vcpkg/anpimi",
+        "DIII_VARIANT": "anpimi"
+      }
+    },
+    {
+      "name": "vs2022-debug-anpimi",
+      "inherits": "base-anpimi"
+    },
+    {
+      "name": "vs2022-release-anpimi",
+      "inherits": "base-anpimi"
     }
   ],
   "buildPresets": [
@@ -34,6 +54,16 @@
     {
       "name": "build-release",
       "configurePreset": "vs2022-release",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "build-debug-anpimi",
+      "configurePreset": "vs2022-debug-anpimi",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-release-anpimi",
+      "configurePreset": "vs2022-release-anpimi",
       "configuration": "RelWithDebInfo"
     }
   ]

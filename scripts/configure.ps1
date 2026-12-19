@@ -1,6 +1,13 @@
 param(
+    [ValidateSet(
+        "vs2022-debug",
+        "vs2022-release",
+        "vs2022-debug-anpimi",
+        "vs2022-release-anpimi"
+    )]
     [string]$Preset = "vs2022-debug",
-    [switch]$Clean
+    [switch]$Clean,
+    [switch]$NoDeploy
 )
 
 $ErrorActionPreference = "Stop"
@@ -124,7 +131,8 @@ if ($Clean -and (Test-Path $presetBuildDir)) {
     Remove-Item -Recurse -Force $presetBuildDir
 }
 
-$cmd = '"{0}" -arch=x64 && cd /d "{1}" && cmake --preset {2}' -f $escapedDevCmd, $repoRoot, $Preset
+$autoDeploy = if ($NoDeploy) { "OFF" } else { "ON" }
+$cmd = '"{0}" -arch=x64 && cmake -S "{1}" --preset {2} -DDIII_AUTO_DEPLOY={3}' -f $escapedDevCmd, $repoRoot, $Preset, $autoDeploy
 cmd /c $cmd
 if ($LASTEXITCODE -ne 0) {
     throw "CMake configure failed with exit code $LASTEXITCODE"

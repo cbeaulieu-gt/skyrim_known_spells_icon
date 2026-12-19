@@ -1,0 +1,34 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Known Spell Tome Icon for DIII</moduleName>
+  <requiredInstallFiles>
+    <folder source="Common" destination="" priority="0" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Dynamic Inventory Icon Injector (DIII) version">
+      <optionalFileGroups order="Explicit">
+        <group name="Which DIII do you use?" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="Original DIII (JerryYOJ) - Skyrim SE 1.5.97 / AE 1.6.x">
+              <description>Choose this if you run Skyrim SE 1.5.97 or AE 1.6.x with the original Dynamic Inventory Icon Injector by JerryYOJ. DIII itself is NOT included; install it separately from https://github.com/JerryYOJ/Dynamic-Inventory-Icon-Injector-SKSE</description>
+              <files>
+                <folder source="DIII-Original" destination="" priority="0" />
+              </files>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Anpimi DIII fork - Skyrim 1.7.104+">
+              <description>Choose this if you run Skyrim 1.7.104 or newer with the Anpimi fork of Dynamic Inventory Icon Injector. DIII itself is NOT included; install it separately from https://github.com/Anpimi/Dynamic-Inventory-Icon-Injector-SKSE</description>
+              <files>
+                <folder source="DIII-Anpimi" destination="" priority="0" />
+              </files>
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>
