@@ -7,10 +7,13 @@ param(
     )]
     [string]$Preset = "vs2022-debug",
     [switch]$Clean,
-    [switch]$NoDeploy
+    [switch]$NoDeploy,
+    [string]$ReleaseVersion = ""
 )
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "common.ps1")
+if ($ReleaseVersion) { $ReleaseVersion = ConvertFrom-ReleaseTag -Tag $ReleaseVersion }
 
 $vswhere = "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
 if (-not (Test-Path $vswhere)) {
@@ -132,7 +135,7 @@ if ($Clean -and (Test-Path $presetBuildDir)) {
 }
 
 $autoDeploy = if ($NoDeploy) { "OFF" } else { "ON" }
-$cmd = '"{0}" -arch=x64 && cmake -S "{1}" --preset {2} -DDIII_AUTO_DEPLOY={3}' -f $escapedDevCmd, $repoRoot, $Preset, $autoDeploy
+$cmd = '"{0}" -arch=x64 && cmake -S "{1}" --preset {2} -DDIII_AUTO_DEPLOY={3} -DDIII_RELEASE_VERSION={4}' -f $escapedDevCmd, $repoRoot, $Preset, $autoDeploy, $ReleaseVersion
 cmd /c $cmd
 if ($LASTEXITCODE -ne 0) {
     throw "CMake configure failed with exit code $LASTEXITCODE"

@@ -1,0 +1,89 @@
+name: Package release
+
+on:
+  push:
+    tags:
+      - '[0-9]*'
+      - 'v[0-9]*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to package
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: package-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.package.outputs.tag }}
+      version: ${{ steps.package.outputs.version }}
+      commit: ${{ steps.package.outputs.commit }}
+      archive: ${{ steps.package.outputs.archive }}
+      sha256: ${{ steps.package.outputs.sha256 }}
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || format('refs/tags/{0}', inputs.tag) }}
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+
+      - name: Test release tooling
+        shell: pwsh
+        run: ./scripts/test-release-version.ps1
+
+      - name: Build and verify installer
+        id: package
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: ./scripts/package-release.ps1 -Tag $env:RELEASE_TAG
+
+      - name: Upload FOMOD artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: fomod-${{ steps.package.outputs.version }}
+          path: ${{ steps.package.outputs.archive }}
+          if-no-files-found: error
+
+  attach:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out packaged commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.package.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download verified installer
+        uses: actions/download-artifact@v7
+        with:
+          name: fomod-${{ needs.package.outputs.version }}
+          path: dist
+
+      - name: Attach to GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.package.outputs.tag }}
+          RELEASE_COMMIT: ${{ needs.package.outputs.commit }}
+          RELEASE_ARCHIVE: ${{ needs.package.outputs.archive }}
+          RELEASE_SHA256: ${{ needs.package.outputs.sha256 }}
+          RELEASE_REPOSITORY: ${{ github.repository }}
+        run: >-
+          ./scripts/publish-release.ps1 -Tag $env:RELEASE_TAG -Commit $env:RELEASE_COMMIT
+          -ZipPath $env:RELEASE_ARCHIVE -Sha256 $env:RELEASE_SHA256 -Repository $env:RELEASE_REPOSITORY

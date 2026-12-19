@@ -5,11 +5,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [string]$ZipPath
+    [string]$ZipPath,
+    [string]$ExpectedVersion
 )
 
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot "common.ps1")
 
 $ZipPath = (Resolve-Path -LiteralPath $ZipPath).Path
 $distDir = Split-Path -Parent $ZipPath
@@ -33,6 +35,14 @@ try {
         throw "ZIP entries differ from the expected FOMOD layout."
     }
 
+    # ZIP timestamps store calendar fields without a time-zone offset.
+    $expectedTimestamp = [DateTime]::new(1980, 1, 1, 0, 0, 0)
+    foreach ($entry in $zip.Entries) {
+        if ($entry.LastWriteTime.DateTime -ne $expectedTimestamp) {
+            throw "ZIP entry '$($entry.FullName)' does not use the fixed archive timestamp."
+        }
+    }
+
     $reader = [System.IO.StreamReader]::new($zip.GetEntry("fomod/ModuleConfig.xml").Open())
     try { [xml]$moduleConfig = $reader.ReadToEnd() }
     finally { $reader.Dispose() }
@@ -43,6 +53,9 @@ try {
 
     if (-not $ZipPath.EndsWith("-$($info.fomod.Version).zip")) {
         throw "FOMOD version does not match the archive name."
+    }
+    if ($ExpectedVersion -and $info.fomod.Version -ne $ExpectedVersion) {
+        throw "FOMOD version does not match the expected release version $ExpectedVersion."
     }
 
     $common = $moduleConfig.config.requiredInstallFiles.folder
@@ -70,6 +83,9 @@ try {
         $stagedDll = Join-Path $distDir "$($variants[$folder.source])/SKSE/Plugins/$dllName"
         if ($hash -ne (Get-FileHash -LiteralPath $stagedDll).Hash) {
             throw "Packaged DLL does not match the staged DLL: $($folder.source)"
+        }
+        if ((Get-SksePluginVersion -DllPath $stagedDll) -ne $info.fomod.Version) {
+            throw "Packaged DLL version does not match the FOMOD version: $($folder.source)"
         }
         $hashes[$folder.source] = $hash
     }
