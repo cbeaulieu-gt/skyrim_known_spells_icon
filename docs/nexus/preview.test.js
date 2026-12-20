@@ -18,6 +18,10 @@ async page => {
       const firstHeading = visible.locator('h3').first();
       check(await firstHeading.textContent() === 'What this mod does and why', 'missing opening heading');
       check(await visible.locator('h3 + .intro').count() === 1, 'missing introduction below heading');
+      const intro = await visible.locator('.intro').innerText();
+      check(['different inventory icons', 'know the spell', 'only read the tome'].every(phrase => intro.includes(phrase)), 'missing distinction between known and read');
+      const headings = await visible.locator('h3').allTextContents();
+      check(headings.length === 6 && !headings.includes('Why it helps'), 'expected a single combined introduction');
       check(await visible.locator('dt').count() === 3, 'missing legend');
       const otherMods = visible.locator('.other-mods');
       check(await otherMods.getByRole('heading', {name: 'My Other Mods'}).isVisible(), 'missing mod links section');

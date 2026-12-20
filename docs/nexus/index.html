@@ -241,7 +241,8 @@ body:has(dialog[open]) { overflow: hidden }
 </template>
 <template id="description">
   <h3>What this mod does and why</h3>
-  <p class="intro">A blue eye marks spell tomes in your inventory when you already know the spell. Even if you’ve read every tome, you can still tell which ones you need to study.</p>
+  <p class="intro">This mod gives spell tomes different inventory icons so you can tell at a glance whether you <strong>know the spell</strong> or have <strong>only read the tome</strong>.</p>
+  <p>With mods like Immersive Spell Learning, opening a tome can mark it as read before you’ve finished studying. If you later forget a spell, its tome can still be marked as read.</p>
   <h3>Reading the icons</h3>
   <button type="button" class="shot" aria-label="Enlarge the full inventory screenshot">
     <img src="../../resources/after.png" alt="In the inventory, Haunting Spirit has a blue eye, Storm Golem has a green eye and Astral Wave has no eye.">
@@ -253,9 +254,6 @@ body:has(dialog[open]) { overflow: hidden }
     <div><dt><svg class="blue" aria-hidden="true"><use href="#eye"/></svg>Blue eye</dt><dd>Spell known</dd></div>
   </dl>
   <p class="note">Norden UI shows the read icon in green. SkyUI uses yellow by default.</p>
-  <h3>Why it helps</h3>
-  <p>With a mod like Immersive Spell Learning, opening a tome marks it as read even if you put off studying. The blue eye appears when you learn the spell.</p>
-  <p>In the example above, you already know Haunting Spirit. You’ve read Storm Golem but haven’t learned it yet.</p>
   <h3>Installation</h3>
   <p>Install <a href="https://www.nexusmods.com/skyrimspecialedition/mods/174136">Dynamic Inventory Icon Injector</a> (DIII) 1.0.5 or later and all the requirements listed on its mod page.</p>
   <p>Install and enable Known Spell Tomes Icon in your mod manager, then launch Skyrim through SKSE. No ESP is required.</p>
@@ -291,7 +289,7 @@ for (const section of previews) {
   const copy = section.querySelector('.copy');
   copy.append(document.querySelector('#description').content.cloneNode(true));
   const shot = copy.querySelector('.shot');
-  if (section.matches('.minimalist')) copy.querySelector('.intro').after(shot);
+  if (section.matches('.minimalist')) copy.querySelector('.intro + p').after(shot);
   shot.onclick = () => viewer.showModal();
 }
 
