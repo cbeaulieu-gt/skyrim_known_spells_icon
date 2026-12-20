@@ -1,0 +1,43 @@
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/banner.jpg[/img]
+
+A [b]blue eye[/b] marks spell tomes in your inventory when you already know the spell.[/center]
+
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/reading-the-icons.png[/img][/center]
+[center][img]https://media.githubusercontent.com/media/cbeaulieu-gt/skyrim_known_spells_icon/144cfa05e0a5098bfe7727bc91d364d1068ce3e7/resources/after.png[/img][/center]
+
+[b]No icon[/b] — You haven’t read the tome.
+[img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/green.png[/img] [b]Green eye[/b] — You’ve read the tome but haven’t learned the spell.
+[img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/blue.png[/img] [b]Blue eye[/b] — You know the spell.
+
+[i]The screenshot uses [url=https://www.nexusmods.com/skyrimspecialedition/mods/166086]Norden UI[/url]. The standard SkyUI read icon is yellow instead of green.[/i]
+
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/why-it-helps.png[/img][/center]
+With a mod like Immersive Spell Learning, just opening a tome can mark it as read. If you put off studying, how do you tell which spells you still need to learn?
+
+Look at the two tomes near the top of the screenshot. You already know [b]Conjure Haunting Spirit[/b], so it has a blue eye. You’ve opened [b]Conjure Storm Golem[/b], but you still have that spell to learn.
+
+If you use a mod that lets you forget spells, the blue eye also tells you which spells you still know.
+
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/installation.png[/img][/center]
+[b]1.[/b] Install [url=https://skse.silverlock.org/]SKSE[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url] for your version of Skyrim.
+[b]2.[/b] Install [url=https://www.nexusmods.com/skyrimspecialedition/mods/12604]SkyUI[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/174136]Dynamic Inventory Icon Injector[/url] (DIII) [b]1.0.5 or later[/b].
+[b]3.[/b] Install and enable Known Spell Tomes Icon in your mod manager, then launch Skyrim through SKSE.
+
+This mod is an SKSE plugin. It adds no ESP.
+
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/troubleshooting.png[/img][/center]
+[b]Seeing a blue eye on every item?[/b]
+Check that you have DIII 1.0.5 or later. Then open [b]skse64.log[/b] and check whether [b]inventory_injector_known_spells_skse.dll[/b] loaded successfully.
+
+If the problem persists, please include your Skyrim version and the following files from your SKSE logs folder in your bug report.
+
+[list]
+[*]skse64.log
+[*]DynamicInventoryIconInjector.log
+[*]inventory_injector_known_spells_skse.log (if present)
+[/list]
+
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/credits.png[/img][/center]
+Thanks to [b]JerryYOJ[/b] for [url=https://www.nexusmods.com/skyrimspecialedition/mods/174136]Dynamic Inventory Icon Injector[/url], the framework that makes these icons possible.
+
+[url=https://github.com/cbeaulieu-gt/skyrim_known_spells_icon]Source code on GitHub[/url]
