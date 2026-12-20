@@ -1,0 +1,48 @@
+// Playwright MCP browser_run_code: open the preview in comparison mode, then pass this file as the page function.
+async page => {
+  const check = (condition, message) => { if (!condition) throw Error(message) };
+  const layouts = ['nordic', 'arcane', 'minimalist'];
+  const visible = page.locator('article:visible');
+  const report = [];
+  await page.reload();
+  for (const width of [1440, 1024, 390, 320]) {
+    await page.setViewportSize({width, height: 850});
+    const positions = await visible.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+    check(positions.length === 3, 'missing preview');
+    check(new Set(positions).size === (width > 1000 ? 1 : 3), 'comparison layout at ' + width);
+    check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow at ' + width);
+    for (const layout of layouts) {
+      await page.locator('.' + layout + ' .label button').click();
+      await page.locator('nav a[href="#' + layout + '"][aria-current]').waitFor();
+      check(await visible.count() === 1, 'full width mode');
+      check(await visible.locator('dt').count() === 3, 'missing legend');
+      check(await visible.evaluate(el => el.scrollWidth <= el.clientWidth), 'article overflow');
+      await visible.locator('.shot').click();
+      const viewer = page.getByRole('dialog');
+      await viewer.waitFor();
+      check(await viewer.locator('img').evaluate(img => img.naturalWidth === 706 && img.width <= innerWidth), 'full image');
+      if (layout === 'arcane') await viewer.locator('button').click();
+      else await page.keyboard.press('Escape');
+      await viewer.waitFor({state:'hidden'});
+      await page.getByText('Compare all').click();
+      await page.locator('nav a[href="#compare"][aria-current]').waitFor();
+    }
+    report.push(width + 'px passed');
+  }
+  for (const layout of layouts) {
+    await page.locator('nav a[href="#' + layout + '"]').click();
+    await page.locator('nav a[href="#' + layout + '"][aria-current]').waitFor();
+    await page.reload();
+    check(await page.locator('.' + layout + ' article').isVisible(), 'deep link ' + layout);
+    if (layout !== 'minimalist') {
+      await visible.locator('.banner').evaluate(element => {
+        const image = new Image();
+        image.src = getComputedStyle(element).backgroundImage.match(/url\("([^"]+)"\)/)[1];
+        return image.decode();
+      });
+    }
+  }
+  await page.setViewportSize({width: 1512, height: 900});
+  await page.getByText('Compare all').click();
+  return report;
+}

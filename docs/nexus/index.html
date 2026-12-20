@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known Spell Tomes Icon · Nexus description preview</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+  color: #f2f3f4;
+  background: #121316;
+  --orange: #ff9b47;
+  --line: #383a40;
+  --muted: #b6b9c0;
+}
+body, h1, h2, h3, p, figure, dl, dd { margin: 0 }
+button, a { color: inherit }
+button { cursor: pointer; background: none; border: 0; padding: 0; font: inherit }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px }
+svg { fill: none; stroke: currentColor; stroke-width: 1.6; width: 1.25em; height: 1.25em; flex: none }
+.symbols { position: absolute; width: 0; height: 0 }
+.wrap { width: min(95%, 1700px); margin: auto }
+header {
+  background: #1b1c20;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+header .wrap, .brand, nav, nav a, .label, .label button, .close {
+  display: flex;
+  align-items: center;
+}
+header .wrap { justify-content: space-between; gap: 12px; padding-block: 15px }
+.brand { gap: 13px }
+.brand svg { width: 36px; height: 36px; color: var(--orange) }
+h1 { font-size: 19px; font-weight: 600; line-height: 1.3 }
+.brand small { font-size: 13px; color: var(--muted) }
+nav { gap: 3px; padding: 4px; border-radius: 8px; background: #101114; border: 1px solid #35363a }
+nav a {
+  gap: 7px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c1c4cb;
+  padding: 7px 16px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+nav a:hover, .close:hover { background: #303238; color: white }
+nav a[aria-current] { background: var(--orange); color: #22180f }
+main { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(14px,1.6vw,30px); padding: 28px 0 }
+.label { gap: 10px; margin-bottom: 15px }
+.label > svg { color: var(--accent); width: 26px; height: 26px }
+.label h2 { font-size: 21px; font-weight: 600 }
+.label button { margin-left: auto; color: var(--muted); gap: 7px; padding: 6px 1px 6px 9px; font-size: 13px }
+.label button:hover { color: var(--orange) }
+article {
+  container-type: inline-size;
+  background: #242529;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  color: #dedfe2;
+}
+.nordic { --accent: #cadce5; --display: Cambria, Georgia, serif }
+.arcane { --accent: #f0cb88; --display: "Palatino Linotype", Palatino, Georgia, serif }
+.minimalist { --accent: #9dcbff }
+.banner {
+  aspect-ratio: 2.5;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+.banner h2 { font: 400 6.35cqw/1.17 var(--display); text-align: center; width: 56%; color: #fff; text-shadow: 0 2px 8px #000 }
+.nordic .banner { background-image: linear-gradient(90deg,#070f1673,transparent 76%),url("nordic.png") }
+.nordic .banner h2 { text-transform: uppercase; letter-spacing: .045em; margin-left: 2%; font-weight: 600 }
+.ornament { width: 80%; height: 4cqw; margin: 1.8cqw auto; display: block; color: var(--accent); stroke-width: 1.15 }
+.nordic .ornament:last-child { transform: rotate(180deg) }
+.arcane .banner { background-image: url("arcane.png") }
+.arcane .banner h2 { width: 51%; color: #ffe1a3; font-size: 7.4cqw; font-variant: small-caps; line-height: 1.04 }
+.arcane .ornament { width: 71%; height: 5.5cqw }
+.arcane .ornament:first-child { margin-top: 0 }
+.arcane .ornament:last-child { margin-bottom: 0; height: 3cqw }
+.copy {
+  padding: clamp(15px,4.9cqw,42px);
+  font-size: clamp(14px,3.2cqw,17px);
+  line-height: 1.56;
+}
+.intro { font-size: 1.08em; color: #f1f2f3; text-wrap: pretty }
+.nordic .intro { text-align: center; max-width: 55ch; margin: auto; text-wrap: balance }
+.arcane .intro { border-left: 2px solid #cda868; padding-left: 1em }
+h3 {
+  font: 400 clamp(18px,4.8cqw,28px)/1.2 var(--display);
+  margin: 1.35em 0 .72em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: .55em;
+}
+.nordic h3 { font-size: clamp(16px,4cqw,23px); text-transform: uppercase; letter-spacing: .09em }
+.nordic h3::before, .nordic h3::after {
+  content: ""; flex: 1; height: 7px;
+  background: linear-gradient(90deg, transparent, #9eb1be) left center / calc(100% - 9px) 1px no-repeat,
+              linear-gradient(45deg, transparent 24%, #acc1cb 25% 75%, transparent 76%) right center / 7px 7px no-repeat;
+}
+.nordic h3::after { transform: scaleX(-1) }
+.arcane h3::before { content: "✧"; font-size: 1.15em; line-height: 1 }
+.arcane h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg,#b8985e,transparent) }
+.shot { position: relative; display: block; width: 100%; aspect-ratio: 2; overflow: hidden; cursor: zoom-in; border: 1px solid #565c61; background: #171819 }
+.shot img { width: 100%; display: block; position: absolute; inset: 0 }
+.shot svg { position: absolute; right: 7px; bottom: 7px; width: 29px; height: 29px; padding: 5px; color: white; background: #35383ef2; border-radius: 4px }
+/* Keep the tome names legible when three descriptions share the screen. */
+@container (max-width: 620px) {
+  .shot img { width: 161% }
+}
+.shot:hover { border-color: var(--accent) }
+.arcane .shot { border-color: #9d8150; outline: 1px solid #79653f; outline-offset: 3px }
+.arcane .shot:is(:hover,:focus-visible) { outline: 2px solid var(--accent) }
+dl { margin: 1.1em 0 .8em }
+dl div { display: grid; grid-template-columns: 42% 1fr; align-items: baseline; gap: .4em; padding: .48em 0; border-bottom: 1px solid #ffffff16 }
+dt { color: #f3f4f6; font-weight: 600; display: flex; align-items: center; gap: .6em }
+dt svg { width: 1.6em; height: 1em; stroke-width: 1.9 }
+.green { color: #94bf5c }
+.blue { color: #91c5ff }
+.blank { color: #aaadb2 }
+.note { font-size: .89em; color: var(--muted) }
+p + p { margin-top: .8em }
+.copy a { color: var(--accent); text-underline-offset: 3px }
+.minimalist .copy { padding-top: clamp(20px,6cqw,48px) }
+.wordmark { display: flex; align-items: center; gap: 3.4cqw; color: #fff; font: 650 6.6cqw/1.07 "Segoe UI",Arial,sans-serif; letter-spacing: -.045em; margin-bottom: 4.7cqw }
+.wordmark svg { color: var(--accent); width: 16cqw; height: 10cqw }
+.minimalist h3 { color: #f5f5f5; font: 600 clamp(17px,4.3cqw,23px)/1.3 "Segoe UI",Arial,sans-serif; letter-spacing: -.02em }
+.minimalist .shot { margin-top: 5cqw; aspect-ratio: 1.73; border-radius: 4px }
+.minimalist dl { margin-top: 0 }
+.minimalist dl div:first-child { padding-top: 0 }
+footer { text-align: center; color: var(--muted); padding: 0 16px 28px; font-size: 13px }
+footer a { color: var(--orange) }
+.single main { grid-template-columns: minmax(0, 900px); justify-content: center }
+.single .label { display: none }
+.single .copy { max-width: 800px; margin: auto }
+.single .shot { max-width: 706px; margin-inline: auto }
+dialog { padding: 12px; border: 1px solid #4d5057; border-radius: 6px; background: #212226; color: white; max-width: 96vw }
+dialog::backdrop { background: #050608db }
+dialog img { display: block; width: min(706px, 86vw, 80dvh); margin: auto }
+.close { margin: 0 0 10px auto; padding: 5px 10px; gap: 6px; font-size: 14px }
+body:has(dialog[open]) { overflow: hidden }
+@media (max-width: 1000px) {
+  main { grid-template-columns: minmax(0,650px); justify-content: center; gap: 36px }
+  header .wrap { flex-wrap: wrap; justify-content: center }
+  nav a { padding: 7px 12px }
+}
+@media (max-width: 760px) {
+  .wrap { width: 94% }
+  header .wrap { flex-direction: column; padding: 10px 0; gap: 8px }
+  .brand { gap: 8px }
+  .brand svg { width: 26px; height: 26px }
+  h1 { font-size: 17px }
+  .brand small { display: none }
+  nav { width: 100%; max-width: 460px }
+  nav a { flex: 1; font-size: 13px; padding: 7px 4px }
+  nav a:first-child { flex: 1.4 }
+  main { padding-top: 15px }
+}
+@media (max-width: 390px) {
+  nav a { font-size: 12px }
+  nav a svg { display: none }
+}
+@media (max-height: 500px) { header { position: static } }
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 36 36">
+    <path d="M18 30Q12 25 2 26V7Q11 6 18 11Q25 6 34 7V26Q24 25 18 30ZM18 11V30M2 30Q12 29 18 34Q24 29 34 30"/>
+    <path d="M5 16Q10 12 15 18Q10 22 5 16ZM21 16L30 12M21 20L30 16M21 24L30 20"/>
+    <circle cx="10" cy="17" r="1.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="eye" viewBox="0 0 32 18">
+    <path d="M1 9Q16 -7 31 9Q16 25 1 9Z"/><circle cx="16" cy="9" r="7"/>
+    <circle cx="16" cy="9" r="3.2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="mountains" viewBox="0 0 24 24"><path d="M1 19 10 4l9 15H1Zm13-9 2-3 7 12h-4M6 11l3 1 2-2 3 1"/></symbol>
+  <symbol id="stars" viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 3ZM19 1v8M15 5h8M20 17v5M17.5 19.5h5"/></symbol>
+  <symbol id="lines" viewBox="0 0 24 24"><path d="M2 5h20M2 12h15M2 19h10"/></symbol>
+  <symbol id="iron" viewBox="0 0 200 16"><path d="M0 8h88L96 1l8 7-4 4-4-4 8-7 8 7h88M70 4h13l8 8 9-9 9 9 8-8h13"/></symbol>
+  <symbol id="gold" viewBox="0 0 180 28"><path d="M0 16h68l8-5 6 5-6 5-8-5m112 0h-68l-8-5-6 5 6 5 8-5M90 1q1 14 13 15-12 1-13 11-1-10-13-11Q89 15 90 1Z"/><circle cx="90" cy="15" r="11"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7M14 3h7v7M3 14v7h7M21 14v7h-7"/></symbol>
+</svg>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true"><use href="#book"/></svg>
+      <div><h1>Known Spell Tomes Icon</h1><small>Nexus Mods description preview</small></div>
+    </div>
+    <nav aria-label="Preview layout">
+      <a href="#compare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3h18v14H1ZM7 3v14M13 3v14"/></svg>Compare all</a>
+      <a href="#nordic">Nordic</a>
+      <a href="#arcane">Arcane</a>
+      <a href="#minimalist">Minimalist</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="nordic">
+    <div class="label"><svg aria-hidden="true"><use href="#mountains"/></svg><h2>Nordic</h2></div>
+    <article>
+      <div class="banner">
+        <h2><svg class="ornament" aria-hidden="true"><use href="#iron"/></svg>Known Spell<br>Tomes Icon<svg class="ornament" aria-hidden="true"><use href="#iron"/></svg></h2>
+      </div>
+      <div class="copy"></div>
+    </article>
+  </section>
+  <section class="arcane">
+    <div class="label"><svg aria-hidden="true"><use href="#stars"/></svg><h2>Arcane</h2></div>
+    <article>
+      <div class="banner">
+        <h2><svg class="ornament" aria-hidden="true"><use href="#gold"/></svg>Known Spell<br>Tomes Icon<svg class="ornament" aria-hidden="true"><use href="#gold"/></svg></h2>
+      </div>
+      <div class="copy"></div>
+    </article>
+  </section>
+  <section class="minimalist">
+    <div class="label"><svg aria-hidden="true"><use href="#lines"/></svg><h2>Minimalist</h2></div>
+    <article>
+      <div class="copy">
+        <h2 class="wordmark"><svg aria-hidden="true"><use href="#eye"/></svg>Known Spell<br>Tomes Icon</h2>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>Local mockup of the <a href="https://www.nexusmods.com/skyrimspecialedition/mods/174651" target="_blank" rel="noopener">Nexus Mods description</a>. Final spacing and fonts may vary on Nexus.</footer>
+<template id="controls">
+  <button type="button">Full width <svg aria-hidden="true"><use href="#expand"/></svg></button>
+</template>
+<template id="description">
+  <p class="intro">A blue eye marks spell tomes in your inventory when you already know the spell.</p>
+  <h3>Reading the icons</h3>
+  <button type="button" class="shot" aria-label="Enlarge the full inventory screenshot">
+    <img src="../../resources/after.png" alt="In the inventory, Haunting Spirit has a blue eye, Storm Golem has a green eye and Astral Wave has no eye.">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M6 10h8M10 6v8"/></svg>
+  </button>
+  <dl>
+    <div><dt><svg class="blank" viewBox="0 0 32 18" aria-hidden="true"><path d="M8 9h16"/></svg>No icon</dt><dd>Unread tome</dd></div>
+    <div><dt><svg class="green" aria-hidden="true"><use href="#eye"/></svg>Green eye</dt><dd>Read, spell unknown</dd></div>
+    <div><dt><svg class="blue" aria-hidden="true"><use href="#eye"/></svg>Blue eye</dt><dd>Spell known</dd></div>
+  </dl>
+  <p class="note">Norden UI shows the read icon in green. SkyUI uses yellow by default.</p>
+  <h3>Why it helps</h3>
+  <p>With a mod like Immersive Spell Learning, opening a tome marks it as read even if you put off studying. The blue eye appears when you learn the spell.</p>
+  <p>In the example above, you already know Haunting Spirit. You’ve read Storm Golem but haven’t learned it yet.</p>
+  <h3>Installation</h3>
+  <p>Install SKSE and Address Library for your Skyrim version. You’ll also need SkyUI and Dynamic Inventory Icon Injector (DIII) 1.0.5 or later.</p>
+  <p>Install and enable Known Spell Tomes Icon in your mod manager, then launch Skyrim through SKSE. No ESP is required.</p>
+  <h3>Troubleshooting</h3>
+  <p><strong>Seeing an eye on every item?</strong> Check your DIII version and make sure SKSE loaded the plugin. If the problem persists, include your SKSE and DIII logs with your bug report.</p>
+  <h3>Credits</h3>
+  <p>Thanks to JerryYOJ for Dynamic Inventory Icon Injector. The screenshot features Norden UI.</p>
+  <p><a href="https://github.com/cbeaulieu-gt/skyrim_known_spells_icon">Source code on GitHub</a></p>
+</template>
+<dialog aria-label="Inventory screenshot">
+  <form method="dialog"><button class="close">Close <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+  <img src="../../resources/after.png" width="706" alt="Full spell tome inventory showing blue eyes beside known spells, green eyes beside read tomes with unknown spells and blank spaces beside unread tomes.">
+</dialog>
+<script>
+const previews = [...document.querySelectorAll('main section')];
+const viewer = document.querySelector('dialog');
+const links = [...document.querySelectorAll('nav a')];
+
+for (const section of previews) {
+  const label = section.querySelector('.label');
+  label.append(document.querySelector('#controls').content.cloneNode(true));
+  const expand = label.querySelector('button');
+  expand.setAttribute('aria-label', 'View ' + label.querySelector('h2').textContent + ' at full width');
+  expand.onclick = () => { location.hash = section.className };
+
+  const copy = section.querySelector('.copy');
+  copy.append(document.querySelector('#description').content.cloneNode(true));
+  const shot = copy.querySelector('.shot');
+  if (section.matches('.minimalist')) copy.querySelector('.intro').after(shot);
+  shot.onclick = () => viewer.showModal();
+}
+
+function render() {
+  const selected = links.find(link => link.hash === location.hash) || links[0];
+  const compare = selected === links[0];
+  for (const link of links) {
+    if (link === selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.body.classList.toggle('single', !compare);
+  for (const section of previews) {
+    section.hidden = !compare && section.className !== selected.hash.slice(1);
+  }
+  window.scrollTo(0, 0);
+}
+
+viewer.onclick = event => { if (event.target === viewer) viewer.close() };
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
