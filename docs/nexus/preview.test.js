@@ -15,6 +15,9 @@ async page => {
       await page.locator('.' + layout + ' .label button').click();
       await page.locator('nav a[href="#' + layout + '"][aria-current]').waitFor();
       check(await visible.count() === 1, 'full width mode');
+      const firstHeading = visible.locator('h3').first();
+      check(await firstHeading.textContent() === 'What this mod does and why', 'missing opening heading');
+      check(await visible.locator('h3 + .intro').count() === 1, 'missing introduction below heading');
       check(await visible.locator('dt').count() === 3, 'missing legend');
       const otherMods = visible.locator('.other-mods');
       check(await otherMods.getByRole('heading', {name: 'My Other Mods'}).isVisible(), 'missing mod links section');

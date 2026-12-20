@@ -92,6 +92,7 @@ article {
   font-size: clamp(14px,3.2cqw,17px);
   line-height: 1.56;
 }
+.copy > h3:first-of-type { margin-top: 0 }
 .intro { font-size: 1.08em; color: #f1f2f3; text-wrap: pretty }
 .nordic .intro { text-align: center; max-width: 55ch; margin: auto; text-wrap: balance }
 .arcane .intro { border-left: 2px solid #cda868; padding-left: 1em }
@@ -239,7 +240,8 @@ body:has(dialog[open]) { overflow: hidden }
   <button type="button">Full width <svg aria-hidden="true"><use href="#expand"/></svg></button>
 </template>
 <template id="description">
-  <p class="intro">A blue eye marks spell tomes in your inventory when you already know the spell.</p>
+  <h3>What this mod does and why</h3>
+  <p class="intro">A blue eye marks spell tomes in your inventory when you already know the spell. Even if you’ve read every tome, you can still tell which ones you need to study.</p>
   <h3>Reading the icons</h3>
   <button type="button" class="shot" aria-label="Enlarge the full inventory screenshot">
     <img src="../../resources/after.png" alt="In the inventory, Haunting Spirit has a blue eye, Storm Golem has a green eye and Astral Wave has no eye.">

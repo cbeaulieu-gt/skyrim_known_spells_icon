@@ -1,4 +1,6 @@
-[center]A [b]blue eye[/b] marks spell tomes in your inventory when you already know the spell.[/center]
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9953a0e3a57bfa5d1b2570ab3630fe320a8f47ce/docs/nexus/nordic/what-this-mod-does-and-why.png[/img][/center]
+
+[center]A [b]blue eye[/b] marks spell tomes in your inventory when you already know the spell. Even if you’ve read every tome, you can still tell which ones you need to study.[/center]
 
 [center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/reading-the-icons.png[/img][/center]
 [center][img]https://media.githubusercontent.com/media/cbeaulieu-gt/skyrim_known_spells_icon/144cfa05e0a5098bfe7727bc91d364d1068ce3e7/resources/after.png[/img][/center]
