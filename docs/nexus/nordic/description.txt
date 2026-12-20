@@ -19,9 +19,8 @@ Look at the two tomes near the top of the screenshot. You already know [b]Conjur
 If you use a mod that lets you forget spells, the blue eye also tells you which spells you still know.
 
 [center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/installation.png[/img][/center]
-[b]1.[/b] Install [url=https://skse.silverlock.org/]SKSE[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url] for your version of Skyrim.
-[b]2.[/b] Install [url=https://www.nexusmods.com/skyrimspecialedition/mods/12604]SkyUI[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/174136]Dynamic Inventory Icon Injector[/url] (DIII) [b]1.0.5 or later[/b].
-[b]3.[/b] Install and enable Known Spell Tomes Icon in your mod manager, then launch Skyrim through SKSE.
+[b]1.[/b] Install [url=https://www.nexusmods.com/skyrimspecialedition/mods/174136]Dynamic Inventory Icon Injector[/url] (DIII) [b]1.0.5 or later[/b] and all the requirements listed on its mod page.
+[b]2.[/b] Install and enable Known Spell Tomes Icon in your mod manager, then launch Skyrim through SKSE.
 
 This mod is an SKSE plugin. It adds no ESP.
 
@@ -37,7 +36,17 @@ If the problem persists, please include your Skyrim version and the following fi
 [*]inventory_injector_known_spells_skse.log (if present)
 [/list]
 
+[center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/385e3de5ed3cbe06de7b7a95ae7127120104fc0e/docs/nexus/nordic/my-other-mods.png[/img][/center]
+
+[url=https://www.nexusmods.com/skyrimspecialedition/mods/174815]Immersive Spell Learning - DESTified Study Icon[/url] pairs with Known Spell Tomes Icon to mark the tome you’re currently studying.
+
+[url=https://www.nexusmods.com/skyrimspecialedition/mods/173346]Carved Brink - Apothecary Patch[/url]
+
+[url=https://www.nexusmods.com/skyrimspecialedition/mods/152473]DBM - DirtAndBlood - InnSoaps - WadeInWater Patch[/url]
+
 [center][img]https://raw.githubusercontent.com/cbeaulieu-gt/skyrim_known_spells_icon/9045e170f0205ff3464c540449f0a4f55c4680dd/docs/nexus/nordic/credits.png[/img][/center]
 Thanks to [b]JerryYOJ[/b] for [url=https://www.nexusmods.com/skyrimspecialedition/mods/174136]Dynamic Inventory Icon Injector[/url], the framework that makes these icons possible.
+
+Special thanks to [b][url=https://www.nexusmods.com/profile/Dodowingster]Dodowingster[/url][/b] for [url=https://www.nexusmods.com/skyrimspecialedition/mods/98619]Dodo's Influential Custom Key Symbols (Modded Icons and Wheeler Patches)[/url]. I adapted the eye icon used in Known Spell Tomes Icon from that mod.
 
 [url=https://github.com/cbeaulieu-gt/skyrim_known_spells_icon]Source code on GitHub[/url]

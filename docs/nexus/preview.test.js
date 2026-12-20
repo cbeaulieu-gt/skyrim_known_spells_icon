@@ -16,6 +16,17 @@ async page => {
       await page.locator('nav a[href="#' + layout + '"][aria-current]').waitFor();
       check(await visible.count() === 1, 'full width mode');
       check(await visible.locator('dt').count() === 3, 'missing legend');
+      const otherMods = visible.locator('.other-mods');
+      check(await otherMods.getByRole('heading', {name: 'My Other Mods'}).isVisible(), 'missing mod links section');
+      const targets = await otherMods.locator('a').evaluateAll(links => links.map(link => link.href));
+      const expected = [174815, 173346, 152473].map(id => 'https://www.nexusmods.com/skyrimspecialedition/mods/' + id);
+      check(targets.join() === expected.join(), 'incorrect links to other mods');
+      const credit = visible.locator('p').filter({hasText: 'I adapted the eye icon'});
+      check(await credit.locator('a[href="https://www.nexusmods.com/profile/Dodowingster"]').count() === 1, 'missing author credit');
+      check(await credit.locator('a[href="https://www.nexusmods.com/skyrimspecialedition/mods/98619"]').count() === 1, 'missing icon source');
+      const install = visible.locator('h3 + p').filter({hasText: 'Install Dynamic Inventory Icon Injector'});
+      check(await install.locator('a[href="https://www.nexusmods.com/skyrimspecialedition/mods/174136"]').count() === 1, 'missing DIII link');
+      check((await install.innerText()).includes('all the requirements') && !(await visible.innerText()).includes('Address Library'), 'DIII requirements');
       check(await visible.evaluate(el => el.scrollWidth <= el.clientWidth), 'article overflow');
       await visible.locator('.shot').click();
       const viewer = page.getByRole('dialog');
